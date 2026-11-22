@@ -17,8 +17,9 @@ PASS_BAND_HZ = (20.0, 450.0)
 #
 # model/search_length.py finds 119 as the shortest length that meets the response targets
 # with margin. 121 costs one more multiplier and buys about 8 dB more stop-band attenuation
-# (65.6 vs 57.8 dB), so that is the one used. With the pre-adder, a symmetric filter of N taps needs (N + 1) / 2 multipliers, so this is
-# 61 of the 90 DSP48E1 slices on the xc7a35t.
+# (65.6 vs 57.8 dB), so that is the one used. With the pre-adder, a symmetric filter of
+# N taps needs (N + 1) / 2 multipliers, so this is 61 of the 90 DSP48E1 slices on the
+# xc7a35t.
 NUM_TAPS = 121
 
 # Kaiser-window design. The cutoffs are the -6 dB points of the windowed-sinc prototype.
