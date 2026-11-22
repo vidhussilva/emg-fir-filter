@@ -15,15 +15,17 @@ PASS_BAND_HZ = (20.0, 450.0)
 # Number of taps. Odd length with symmetric coefficients is a "type I" linear-phase FIR:
 # constant group delay of (N - 1) / 2 samples and a single centre tap.
 #
-# The length is capped by the parallel architecture. With the pre-adder, a symmetric filter
-# of N taps needs (N + 1) / 2 multipliers, and the xc7a35t has 90 DSP48E1 slices. 151 taps
-# needs 76, which leaves some headroom. See docs/design-proposal.md for the trade-off.
-NUM_TAPS = 151
+# model/search_length.py finds 119 as the shortest length that meets the response targets
+# with margin. 121 costs one more multiplier and buys about 8 dB more stop-band attenuation
+# (65.6 vs 57.8 dB), so that is the one used. With the pre-adder, a symmetric filter of N taps needs (N + 1) / 2 multipliers, so this is
+# 61 of the 90 DSP48E1 slices on the xc7a35t.
+NUM_TAPS = 121
 
-# Kaiser-window design. The cutoffs are the -6 dB points of the windowed-sinc prototype,
-# placed below and above the pass band so the band edges sit near -3 dB.
-WINDOW_BETA = 5.0
-CUTOFF_HZ = (14.0, 480.0)
+# Kaiser-window design. The cutoffs are the -6 dB points of the windowed-sinc prototype.
+# The low one is at 10 Hz, well below 20 Hz, because forcing the DC gain to zero (see
+# design.py) steepens the low edge and pulls the -3 dB point up to about 20 Hz.
+WINDOW_BETA = 4.5
+CUTOFF_HZ = (10.0, 470.0)
 
 # Fixed-point widths.
 INPUT_WIDTH = 16  # Q1.15 samples, the usual ADC/word size

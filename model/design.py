@@ -17,20 +17,27 @@ from scipy import signal
 from model import spec
 
 
-def design_float() -> np.ndarray:
-    """Return the floating-point coefficients (length spec.NUM_TAPS, symmetric, zero DC gain)."""
+def design_float(
+    num_taps: int = spec.NUM_TAPS,
+    beta: float = spec.WINDOW_BETA,
+    cutoffs_hz: tuple[float, float] = spec.CUTOFF_HZ,
+) -> np.ndarray:
+    """Return the floating-point coefficients: symmetric, zero DC gain.
+
+    The arguments default to the chosen design in spec.py; search_length.py overrides them.
+    """
     h = signal.firwin(
-        spec.NUM_TAPS,
-        spec.CUTOFF_HZ,
+        num_taps,
+        cutoffs_hz,
         pass_zero=False,
-        window=("kaiser", spec.WINDOW_BETA),
+        window=("kaiser", beta),
         fs=spec.SAMPLE_RATE_HZ,
     )
     # At this length the windowed design only attenuates DC by about 18 dB, which lets
     # electrode offset and slow drift leak through. Subtracting a scaled copy of the window
     # forces the coefficient sum (the DC gain) to zero. The window is symmetric, so the
     # result is still linear phase. The cost is a slightly steeper roll-off below 20 Hz.
-    win = signal.windows.kaiser(spec.NUM_TAPS, spec.WINDOW_BETA)
+    win = signal.windows.kaiser(num_taps, beta)
     return h - h.sum() * win / win.sum()
 
 
