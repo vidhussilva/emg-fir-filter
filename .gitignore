@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Simulator and Vivado output
+sim_build/
+*.vcd
+*.ghw
+*.jou
+*.log
+.Xil/
+vivado/out/
+
+# Downloaded datasets stay local
+data/raw/
