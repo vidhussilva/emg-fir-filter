@@ -1,12 +1,12 @@
 """Coefficient design and quantisation.
 
-The filter is a windowed-sinc band-pass (scipy.signal.firwin with a Kaiser window). I chose
-a window design over Parks-McClellan (remez) or least squares (firls) because those two
-behaved badly at this length: the 20 Hz edge is a very narrow transition relative to the
-sample rate, and remez failed to converge while firls produced large gain peaks in the
-unconstrained transition band, which would be a problem for fixed-point headroom.
-A window design is also easy to explain: an ideal brick-wall response, truncated and
-smoothed.
+The filter is a windowed-sinc band-pass (scipy.signal.firwin with a Kaiser window). A
+window design was chosen over Parks-McClellan (remez) and least squares (firls) because both
+behaved badly at this length. The 20 Hz edge is a very narrow transition relative to the
+sample rate; remez did not converge for several band layouts, and firls put a large gain
+peak in the unconstrained 450-550 Hz transition band, which would eat fixed-point headroom.
+docs/design-proposal.md has the numbers. A window design is also easy to explain: an ideal
+brick-wall response, truncated and smoothed.
 """
 
 from dataclasses import dataclass
